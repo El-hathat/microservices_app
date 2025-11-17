@@ -1,0 +1,21 @@
+<h1>Microservices App</h1>
+
+<h2>Clients</h2>
+<ul>
+  <li *ngFor="let c of customers">
+    {{ c.name }} - {{ c.email }}
+  </li>
+</ul>
+
+<h2>Facture pour Client ID 1</h2>
+<div *ngIf="bill">
+  <p>Client: {{ bill.customerName }}</p>
+  <ul>
+    <li *ngFor="let item of bill.items">
+      {{ item.product.name }} x{{ item.quantity }} = {{ item.total }} DH
+    </li>
+  </ul>
+  <p><strong>Total: {{ bill.total }} DH</strong></p>
+</div>
+
+<router-outlet></router-outlet>

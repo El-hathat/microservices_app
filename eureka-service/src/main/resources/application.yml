@@ -1,0 +1,17 @@
+spring:
+  application:
+    name: eureka-service   # Name of your Eureka Server
+  cloud:
+    compatibility-verifier:
+      enabled: false
+server:
+  port: 8761              # Port where Eureka Server will run
+
+eureka:
+  instance:
+    hostname: localhost   # The hostname of this Eureka Server
+  client:
+    register-with-eureka: false   # Server does NOT register itself
+    fetch-registry: false         # Server does NOT fetch registry from another server
+    service-url:
+      defaultZone: http://${eureka.instance.hostname}:${server.port}/eureka/  # Self URL
